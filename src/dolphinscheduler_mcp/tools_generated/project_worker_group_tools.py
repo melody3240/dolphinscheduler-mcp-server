@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetProjectsWorkerGroup(FastMCPTool):
     """Tool to query_worker_group_list"""
 
-    name = "get_projects_worker_group"
+    name = "get_project_worker_group"
     description = "QUERY_WORKER_GROUP_LIST"
     is_async = True
     schema = {

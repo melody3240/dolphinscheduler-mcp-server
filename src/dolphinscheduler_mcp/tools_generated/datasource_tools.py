@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetDatasources(FastMCPTool):
     """Tool to 查询数据源通过id"""
 
-    name = "get_datasources"
+    name = "get_datasource_by_id"
     description = "查询数据源通过ID"
     is_async = True
     schema = {
@@ -235,7 +235,7 @@ class GetDatasourcesConnectTest(FastMCPTool):
 class GetDatasourcesVerifyName(FastMCPTool):
     """Tool to 验证数据源"""
 
-    name = "get_datasources_verify_name"
+    name = "verify_datasource_name"
     description = "验证数据源"
     is_async = True
     schema = {
@@ -270,7 +270,7 @@ class GetDatasourcesVerifyName(FastMCPTool):
 class GetDatasourcesUnauthDatasource(FastMCPTool):
     """Tool to 未授权的数据源"""
 
-    name = "get_datasources_unauth_datasource"
+    name = "get_unauthorized_datasources"
     description = "未授权的数据源"
     is_async = True
     schema = {
@@ -348,7 +348,7 @@ class ListDatasourcesTables(FastMCPTool):
 class ListDatasourcesTablecolumns(FastMCPTool):
     """Tool to 获取数据源表列名"""
 
-    name = "list_datasources_tablecolumns"
+    name = "list_datasource_table_columns"
     description = "获取数据源表列名"
     is_async = True
     schema = {
@@ -459,7 +459,7 @@ class ListDatasourcesList(FastMCPTool):
 class GetDatasourcesKerberosStartupState(FastMCPTool):
     """Tool to 获取用户信息"""
 
-    name = "get_datasources_kerberos_startup_state"
+    name = "get_datasource_kerberos_state"
     description = "获取用户信息"
     is_async = True
 
@@ -515,7 +515,7 @@ class ListDatasourcesDatabases(FastMCPTool):
 class GetDatasourcesAuthedDatasource(FastMCPTool):
     """Tool to 授权的数据源"""
 
-    name = "get_datasources_authed_datasource"
+    name = "get_authorized_datasources"
     description = "授权的数据源"
     is_async = True
     schema = {

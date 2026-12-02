@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetProjects(FastMCPTool):
     """Tool to 通过项目id查询项目信息"""
 
-    name = "get_projects"
+    name = "get_project_by_code"
     description = "通过项目ID查询项目信息"
     is_async = True
     schema = {
@@ -246,7 +246,7 @@ class GetProjectsUnauthProject(FastMCPTool):
 class GetProjectsProjectWithAuthorizedLevel(FastMCPTool):
     """Tool to query_project_authorized_level"""
 
-    name = "get_projects_project_with_authorized_level"
+    name = "get_projects_with_authorized_level"
     description = "QUERY_PROJECT_AUTHORIZED_LEVEL"
     is_async = True
     schema = {
@@ -377,7 +377,7 @@ class GetProjectsListDependent(FastMCPTool):
 class GetProjectsCreatedAndAuthed(FastMCPTool):
     """Tool to 查询授权和用户创建的项目"""
 
-    name = "get_projects_created_and_authed"
+    name = "get_created_and_authorized_projects"
     description = "查询授权和用户创建的项目"
     is_async = True
 
@@ -397,7 +397,7 @@ class GetProjectsCreatedAndAuthed(FastMCPTool):
 class GetProjectsAuthedUser(FastMCPTool):
     """Tool to 查询拥有项目授权的用户"""
 
-    name = "get_projects_authed_user"
+    name = "get_authorized_users"
     description = "查询拥有项目授权的用户"
     is_async = True
     schema = {

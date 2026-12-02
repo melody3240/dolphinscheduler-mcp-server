@@ -142,7 +142,7 @@ class CreateK8sNamespaceVerify(FastMCPTool):
 class CreateK8sNamespaceDelete(FastMCPTool):
     """Tool to 通过id删除命名空间"""
 
-    name = "create_k8s_namespace_delete"
+    name = "delete_k8s_namespace"
     description = "通过ID删除命名空间"
     is_async = True
     schema = {
@@ -178,7 +178,7 @@ class CreateK8sNamespaceDelete(FastMCPTool):
 class GetK8sNamespaceUnauthNamespace(FastMCPTool):
     """Tool to 查询未授权命名空间"""
 
-    name = "get_k8s_namespace_unauth_namespace"
+    name = "get_unauthorized_k8s_namespaces"
     description = "查询未授权命名空间"
     is_async = True
     schema = {
@@ -234,7 +234,7 @@ class GetK8sNamespaceAvailableNamespaceList(FastMCPTool):
 class GetK8sNamespaceAuthorizedNamespace(FastMCPTool):
     """Tool to 获取命名空间列表"""
 
-    name = "get_k8s_namespace_authorized_namespace"
+    name = "get_authorized_k8s_namespaces"
     description = "获取命名空间列表"
     is_async = True
     schema = {

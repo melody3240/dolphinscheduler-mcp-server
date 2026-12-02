@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetProjectsProjectPreference(FastMCPTool):
     """Tool to query project preference"""
 
-    name = "get_projects_project_preference"
+    name = "get_project_preference"
     description = "query project preference"
     is_async = True
     schema = {

@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetProjectsProjectParameter(FastMCPTool):
     """Tool to 查询项目参数"""
 
-    name = "get_projects_project_parameter"
+    name = "get_project_parameter"
     description = "查询项目参数"
     is_async = True
     schema = {

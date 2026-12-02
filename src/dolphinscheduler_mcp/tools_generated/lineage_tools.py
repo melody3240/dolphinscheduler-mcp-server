@@ -59,7 +59,7 @@ class CreateProjectsLineagesTasksVerifyDelete(FastMCPTool):
 class ListProjectsLineages(FastMCPTool):
     """Tool to 通过血缘代码查询工作流血缘关系"""
 
-    name = "list_projects_lineages"
+    name = "list_lineages_by_project"
     description = "通过血缘代码查询工作流血缘关系"
     is_async = True
     schema = {
@@ -97,7 +97,7 @@ class ListProjectsLineages(FastMCPTool):
 class ListProjectsLineagesQueryDependentTasks(FastMCPTool):
     """Tool to query_downstream_dependent_task_notes"""
 
-    name = "list_projects_lineages_query_dependent_tasks"
+    name = "query_dependent_lineage_tasks"
     description = "QUERY_DOWNSTREAM_DEPENDENT_TASK_NOTES"
     is_async = True
     schema = {
