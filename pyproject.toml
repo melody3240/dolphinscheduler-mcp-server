@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dolphinscheduler-mcp"
+name = "dolphinscheduler-mcp-server"
 version = "0.1.0"
 description = "A Model Context Protocol (MCP) server for DolphinScheduler"
 readme = "README.md"
@@ -34,7 +34,7 @@ Repository = "https://github.com/melody3240/dolphinscheduler-mcp"
 Issues = "https://github.com/melody3240/dolphinscheduler-mcp/issues"
 
 [project.scripts]
-ds-mcp = "dolphinscheduler_mcp.cli:main"
+dolphinscheduler-mcp-server = "dolphinscheduler_mcp.cli:main"
 
 [project.optional-dependencies]
 dev = [

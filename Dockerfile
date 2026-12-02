@@ -9,5 +9,5 @@ RUN pip install --no-cache-dir -e .
 
 EXPOSE 8089
 
-ENTRYPOINT ["ds-mcp"]
+ENTRYPOINT ["dolphinscheduler-mcp-server"]
 CMD ["--transport", "http", "--host", "0.0.0.0", "--port", "8089"]
