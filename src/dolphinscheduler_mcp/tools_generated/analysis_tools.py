@@ -346,31 +346,48 @@ class GetWorkflowInstanceStateCount(FastMCPTool):
 
 class QueryScheduleListPaging(FastMCPTool):
     name = "query_schedule_list_paging"
-    description = "分页查询项目下的定时调度配置"
+    description = (
+        "分页查询某流程定义下的定时调度配置。processDefinitionCode 必填："
+        "DolphinScheduler 的 /schedules 接口在缺少该参数时返回 10080，容易被误判成权限问题。"
+    )
     schema = {
         "type": "object",
         "properties": {
             "projectCode": {"type": "integer", "description": "项目编码"},
-            "processDefinitionCode": {"type": "integer", "description": "流程定义编码"},
-            "searchVal": {"type": "string", "description": "搜索值"},
+            "processDefinitionCode": {
+                "type": "integer",
+                "description": "流程定义编码，必填；取自 query_process_definition_list_paging 返回的 code",
+            },
+            "searchVal": {"type": "string", "description": "按名称搜索，可选"},
             "pageNo": {"type": "integer", "description": "页码"},
             "pageSize": {"type": "integer", "description": "每页条数"},
         },
-        "required": ["projectCode", "pageNo", "pageSize"],
+        "required": ["projectCode", "processDefinitionCode", "pageNo", "pageSize"],
     }
 
     async def _run(self, projectCode, processDefinitionCode, searchVal, pageNo, pageSize) -> Dict:
+        if not processDefinitionCode:
+            return {
+                "success": False,
+                "error": (
+                    "processDefinitionCode 必填。DolphinScheduler 在缺少该参数时返回 "
+                    "code=10080（query schedule list paging error），并非权限问题；"
+                    "请先用 query_process_definition_list_paging 取流程定义 code。"
+                ),
+            }
         client = DolphinSchedulerClient()
         try:
+            params = {
+                "processDefinitionCode": processDefinitionCode,
+                "pageNo": pageNo,
+                "pageSize": pageSize,
+            }
+            if searchVal:
+                params["searchVal"] = searchVal
             response = await client.request(
                 "GET",
                 f"/projects/{projectCode}/schedules",
-                params={
-                    "processDefinitionCode": processDefinitionCode,
-                    "searchVal": searchVal,
-                    "pageNo": pageNo,
-                    "pageSize": pageSize,
-                },
+                params=params,
             )
             return {"success": True, "data": response}
         finally:

@@ -25,6 +25,7 @@ from .analysis_tools_extra import register_analysis_tools_extra
 from .execution_tools import register_execution_tools
 from .dag_tools import register_dag_tools
 from .ops_tools import register_ops_tools
+from .write_tools import register_write_tools
 
 # The all_tools list is no longer used since we now rely on registration functions
 all_tools = []
@@ -90,6 +91,7 @@ def register_all_tools(mcp: FastMCP) -> None:
     register_execution_tools(mcp)
     register_dag_tools(mcp)
     register_ops_tools(mcp)
+    register_write_tools(mcp)
 
 
 __all__ = ["all_tools", "register_all_tools"]
