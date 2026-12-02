@@ -114,7 +114,7 @@ class DeleteDatasources(FastMCPTool):
 class GetDatasources2(FastMCPTool):
     """Tool to 分页查询数据源列表"""
 
-    name = "get_datasources2"
+    name = "get_datasource_list_paging"
     description = "分页查询数据源列表"
     is_async = True
     schema = {
@@ -396,7 +396,7 @@ class ListDatasourcesTablecolumns(FastMCPTool):
 class ListDatasourcesList(FastMCPTool):
     """Tool to 通过数据源类型查询数据源列表"""
 
-    name = "list_datasources_list"
+    name = "list_datasources"
     description = "通过数据源类型查询数据源列表"
     is_async = True
     schema = {

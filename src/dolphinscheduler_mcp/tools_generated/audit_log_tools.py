@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class GetProjectsAuditAuditLogOperationType(FastMCPTool):
     """Tool to query_audit_operation_type_list"""
 
-    name = "get_projects_audit_audit_log_operation_type"
+    name = "get_audit_operation_type_list"
     description = "QUERY_AUDIT_OPERATION_TYPE_LIST"
     is_async = True
 
@@ -30,7 +30,7 @@ class GetProjectsAuditAuditLogOperationType(FastMCPTool):
 class GetProjectsAuditAuditLogModelType(FastMCPTool):
     """Tool to query_audit_model_type_list"""
 
-    name = "get_projects_audit_audit_log_model_type"
+    name = "get_audit_model_type_list"
     description = "QUERY_AUDIT_MODEL_TYPE_LIST"
     is_async = True
 
@@ -50,7 +50,7 @@ class GetProjectsAuditAuditLogModelType(FastMCPTool):
 class GetProjectsAuditAuditLogList(FastMCPTool):
     """Tool to 查询审计日志"""
 
-    name = "get_projects_audit_audit_log_list"
+    name = "get_audit_log_list"
     description = "查询审计日志"
     is_async = True
     schema = {

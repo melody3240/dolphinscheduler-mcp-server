@@ -39,4 +39,4 @@ async def fetch_data(url: str, ctx: Context) -> str:
 
 if __name__ == "__main__":
     # Start the server
-    mcp.run(host="0.0.0.0", port=8089) 
+    mcp.run(transport="http", host="0.0.0.0", port=8089, show_banner=False) 

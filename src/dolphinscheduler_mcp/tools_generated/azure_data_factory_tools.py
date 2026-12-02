@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class ListCloudAzureDatafactoryResourcegroups(FastMCPTool):
     """Tool to list_resource_group"""
 
-    name = "list_cloud_azure_datafactory_resourcegroups"
+    name = "list_azure_datafactory_resourcegroups"
     description = "LIST_RESOURCE_GROUP"
     is_async = True
 
@@ -30,7 +30,7 @@ class ListCloudAzureDatafactoryResourcegroups(FastMCPTool):
 class ListCloudAzureDatafactoryPipelines(FastMCPTool):
     """Tool to list_pipeline"""
 
-    name = "list_cloud_azure_datafactory_pipelines"
+    name = "list_azure_datafactory_pipelines"
     description = "LIST_PIPELINE"
     is_async = True
     schema = {
@@ -69,7 +69,7 @@ class ListCloudAzureDatafactoryPipelines(FastMCPTool):
 class ListCloudAzureDatafactoryFactories(FastMCPTool):
     """Tool to list_data_factory"""
 
-    name = "list_cloud_azure_datafactory_factories"
+    name = "list_azure_datafactory_factories"
     description = "LIST_DATA_FACTORY"
     is_async = True
 

@@ -103,6 +103,11 @@ class ListProjectsLineagesQueryDependentTasks(FastMCPTool):
     schema = {
         "type": "object",
         "properties": {
+                "project_code": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "\u9879\u76eeCode"
+                },
                 "work_flow_code": {
                         "type": "integer",
                         "format": "int64",
@@ -115,11 +120,12 @@ class ListProjectsLineagesQueryDependentTasks(FastMCPTool):
                 }
         },
         "required": [
+                "project_code",
                 "work_flow_code"
         ]
 }
 
-    async def _run(self, work_flow_code, task_code) -> Dict:
+    async def _run(self, project_code, work_flow_code, task_code) -> Dict:
         """Execute the GET operation on /projects/{projectCode}/lineages/query-dependent-tasks."""
         client = DolphinSchedulerClient()
         try:
@@ -139,7 +145,7 @@ class ListProjectsLineagesQueryDependentTasks(FastMCPTool):
 class GetProjectsLineagesQueryByName(FastMCPTool):
     """Tool to 通过名称查询工作流血缘列表"""
 
-    name = "get_projects_lineages_query_by_name"
+    name = "get_lineage_by_name"
     description = "通过名称查询工作流血缘列表"
     is_async = True
     schema = {
@@ -178,7 +184,7 @@ class GetProjectsLineagesQueryByName(FastMCPTool):
 class ListProjectsLineagesList(FastMCPTool):
     """Tool to 查询工作量血缘关系"""
 
-    name = "list_projects_lineages_list"
+    name = "list_lineages"
     description = "查询工作量血缘关系"
     is_async = True
     schema = {

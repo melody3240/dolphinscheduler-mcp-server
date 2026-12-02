@@ -1,89 +1,121 @@
 # DolphinScheduler MCP Server
 
-A Model Context Protocol (MCP) server for Apache DolphinScheduler, allowing AI agents to interact with DolphinScheduler through a standardized protocol.
+一个只读的 DolphinScheduler MCP Server，把 DolphinScheduler REST API 的查询能力暴露为 MCP Tools，供 AI Agent 做项目、工作流、参数、执行记录和数据质量分析。
 
-## Overview
+## 环境要求
 
-DolphinScheduler MCP provides a FastMCP-based server that exposes DolphinScheduler's REST API as a collection of tools that can be used by AI agents. The server acts as a bridge between AI models and DolphinScheduler, enabling AI-driven workflow management.
+- Python >= 3.11（依赖 fastmcp 4.2.6）
+- Apache DolphinScheduler（当前 API 规范对应 3.3.0）
 
-## Features
-
-- Full API coverage of DolphinScheduler functionality
-- Standardized tool interfaces following the Model Context Protocol
-- Easy configuration through environment variables or command-line arguments
-- Comprehensive tool documentation
-
-## Installation
+## 本地安装
 
 ```bash
-pip install dolphinscheduler-mcp
+cd dolphinscheduler-mcp
+python -m venv .venv
 ```
 
-## Configuration
+Windows PowerShell：
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+```
 
-### Environment Variables
+macOS / Linux：
+```bash
+source .venv/bin/activate
+pip install -e .
+```
 
-- `DOLPHINSCHEDULER_API_URL`: URL for the DolphinScheduler API (default: http://localhost:12345/dolphinscheduler)
-- `DOLPHINSCHEDULER_API_KEY`: API token for authentication with the DolphinScheduler API
-- `DOLPHINSCHEDULER_MCP_HOST`: Host to bind the MCP server (default: 0.0.0.0)
-- `DOLPHINSCHEDULER_MCP_PORT`: Port to bind the MCP server (default: 8089)
-- `DOLPHINSCHEDULER_MCP_LOG_LEVEL`: Logging level (default: INFO)
+验证安装：
+```bash
+ds-mcp --help
+```
 
-## Usage
+## 配置
 
-### Command Line
+| 环境变量 | 说明 | 默认值 |
+|---|---|---|
+| `DOLPHINSCHEDULER_API_URL` | DolphinScheduler API 地址 | `http://localhost:12345/dolphinscheduler` |
+| `DOLPHINSCHEDULER_API_KEY` | 认证 Token | 无 |
+| `DOLPHINSCHEDULER_MCP_TRANSPORT` | 传输方式：`stdio` / `http` / `sse` / `streamable-http` | `stdio` |
+| `DOLPHINSCHEDULER_MCP_HOST` | HTTP 模式绑定地址 | `0.0.0.0` |
+| `DOLPHINSCHEDULER_MCP_PORT` | HTTP 模式端口 | `8089` |
+| `DOLPHINSCHEDULER_MCP_LOG_LEVEL` | 日志级别 | `INFO` |
 
-Start the server using the command-line interface:
+也可以用命令行参数覆盖，例如：
 
 ```bash
-ds-mcp --host 0.0.0.0 --port 8089
+ds-mcp --api-url http://ds:12345/dolphinscheduler --api-key <token>
 ```
 
-### Python API
+## 运行
 
-```python
-from dolphinscheduler_mcp.server import run_server
+### stdio（默认，用于 Cursor / Claude Desktop 等本地客户端）
 
-# Start the server
-run_server(host="0.0.0.0", port=8089)
+```bash
+ds-mcp
 ```
 
-## Available Tools
+客户端配置示例（Cursor `mcp.json`）：
 
-The DolphinScheduler MCP Server provides tools for:
+```json
+{
+  "mcpServers": {
+    "dolphinscheduler": {
+      "command": "d:/workSpace/code/dolphinscheduler-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "dolphinscheduler_mcp"],
+      "env": {
+        "DOLPHINSCHEDULER_API_URL": "http://ds:12345/dolphinscheduler",
+        "DOLPHINSCHEDULER_API_KEY": "<token>"
+      }
+    }
+  }
+}
+```
 
-- Project Management
-- Process Definition Management
-- Process Instance Management
-- Task Definition Management
-- Scheduling Management
-- Resource Management
-- Data Source Management
-- Alert Group Management
-- Alert Plugin Management
-- Worker Group Management
-- Tenant Management
-- User Management
-- System Status Monitoring
+stdio 模式下日志走 stderr，stdout 是 MCP 协议通道。
 
-## Example Client Usage
+### HTTP（用于远程客户端）
 
-```python
-from mcp_client import MCPClient
+```bash
+ds-mcp --transport http --host 0.0.0.0 --port 8089
+```
 
-# Connect to the MCP server
-client = MCPClient("http://localhost:8089/mcp")
+访问地址：`http://localhost:8089/mcp`
 
-# Get a list of projects
-response = await client.invoke_tool("get-project-list")
+### Docker
 
-# Create a new project
-response = await client.invoke_tool(
-    "create-project", 
-    {"name": "My AI Project", "description": "Project created by AI"}
-)
+```bash
+docker compose up --build -d
+```
+
+需要设置 `DOLPHINSCHEDULER_API_KEY` 环境变量，并按需修改 `docker-compose.yml` 中的 `DOLPHINSCHEDULER_API_URL`。
+
+## 工具能力
+
+当前共 **113 个只读工具**，全部为查询能力，不含任何写操作。
+
+| 类别 | 主要工具 |
+|---|---|
+| 项目与权限 | 项目列表、详情、授权级别、依赖项目、授权用户 |
+| 工作流定义与 DAG | 定义列表/详情/版本、变量、视图树、节点列表、节点映射 |
+| 工作流实例与执行记录 | 实例列表/详情、甘特图、实例变量、子流程、耗时 TopN、任务日志 |
+| 任务定义与实例 | 任务定义列表/详情/版本、任务实例列表、状态统计 |
+| 执行分析 | 状态统计、错误命令、待执行命令、队列状态、执行中工作流 |
+| 数据质量 | 规则列表、执行结果分页、规则表单配置 |
+| 告警 | 告警组、告警插件实例、名称校验 |
+| 任务组与队列 | 任务组列表、组内排队任务、队列列表 |
+| 审计与血缘 | 审计日志、血缘关系、上下游依赖任务 |
+| 数据源与资源 | 数据源元数据、资源列表、资源下载、UDF |
+| 其他 | Token、Worker 组、K8s 命名空间、UI 插件、动态任务类型、Azure Data Factory |
+
+## 开发
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/ -q
 ```
 
 ## License
 
-Apache License 2.0 
+Apache License 2.0

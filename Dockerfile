@@ -1,15 +1,13 @@
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Copy project files
-COPY . .
+COPY pyproject.toml README.md ./
+COPY src ./src
 
-# Install dependencies
 RUN pip install --no-cache-dir -e .
 
-# Expose MCP server port
 EXPOSE 8089
 
-# Run server
-CMD ["python", "-m", "src.dolphinscheduler_mcp"] 
+ENTRYPOINT ["ds-mcp"]
+CMD ["--transport", "http", "--host", "0.0.0.0", "--port", "8089"]
