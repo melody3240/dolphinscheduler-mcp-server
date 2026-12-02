@@ -1,96 +1,82 @@
-# Installation Guide
+# 安装指南
 
-This guide provides detailed instructions for installing and setting up the DolphinScheduler MCP server.
+## 环境要求
 
-## Prerequisites
+- Python >= 3.11
+- 一个可访问的 DolphinScheduler 实例（API 对应 3.3.0）
+- （可选）Docker 和 Docker Compose
 
-- Python 3.9 or higher
-- pip (Python package installer)
-- A running DolphinScheduler instance
-- (Optional) Docker and Docker Compose for containerized deployment
+## 安装
 
-## Standard Installation
+项目尚未发布到 PyPI，支持两种方式。
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/dolphinscheduler-mcp.git
-   cd dolphinscheduler-mcp
-   ```
-
-2. Create and activate a virtual environment:
-   ```bash
-   # Linux/macOS
-   python -m venv .venv
-   source .venv/bin/activate
-   
-   # Windows
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-3. Install the package in development mode:
-   ```bash
-   pip install -e .
-   ```
-
-4. Configure environment variables by creating a `.env` file in the project root:
-   ```
-   DOLPHINSCHEDULER_API_URL=http://your-dolphinscheduler-server:12345/dolphinscheduler
-   DOLPHINSCHEDULER_API_KEY=your_api_key
-   ```
-
-## Docker Installation
-
-1. Build and run using Docker Compose:
-   ```bash
-   docker-compose up -d
-   ```
-
-   This will:
-   - Build the Docker image
-   - Start the DolphinScheduler MCP server on port 8089
-   - Configure it to connect to your DolphinScheduler API
-
-2. Check the logs:
-   ```bash
-   docker-compose logs -f
-   ```
-
-3. Stop the service:
-   ```bash
-   docker-compose down
-   ```
-
-## Using the Scripts
-
-For convenience, we provide scripts to set up and run the server:
-
-- Linux/macOS:
-  ```bash
-  chmod +x run.sh
-  ./run.sh
-  ```
-
-- Windows:
-  ```cmd
-  run.bat
-  ```
-
-These scripts will:
-1. Create a virtual environment if it doesn't exist
-2. Activate the virtual environment
-3. Install the package dependencies
-4. Run the MCP server
-
-## Verifying the Installation
-
-To verify that the MCP server is running correctly:
-
-1. Open a web browser and navigate to: `http://localhost:8089/mcp/tools`
-2. You should see a JSON response listing all available tools.
-
-Alternatively, use the MCP Inspector to test your server:
+### 方式一：从 GitHub 直接安装
 
 ```bash
-npx @modelcontextprotocol/inspector python -m src.dolphinscheduler_mcp
-``` 
+pip install git+https://github.com/melody3240/dolphinscheduler-mcp.git
+```
+
+### 方式二：克隆后本地安装
+
+```bash
+git clone https://github.com/melody3240/dolphinscheduler-mcp.git
+cd dolphinscheduler-mcp
+python -m venv .venv
+```
+
+Linux/macOS：
+```bash
+source .venv/bin/activate
+pip install -e .
+```
+
+Windows：
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+```
+
+## 配置
+
+创建 `.env` 文件（或设置环境变量）：
+
+```
+DOLPHINSCHEDULER_API_URL=http://your-dolphinscheduler-server:12345/dolphinscheduler
+DOLPHINSCHEDULER_API_KEY=your_api_key
+```
+
+## 运行
+
+### stdio（本地 MCP 客户端）
+
+```bash
+dolphinscheduler-mcp-server
+```
+
+### HTTP（远程客户端）
+
+```bash
+dolphinscheduler-mcp-server --transport http --host 0.0.0.0 --port 8089
+```
+
+访问地址：`http://localhost:8089/mcp`
+
+## Docker
+
+```bash
+docker compose up --build -d
+docker compose logs -f
+docker compose down
+```
+
+## 验证安装
+
+```bash
+dolphinscheduler-mcp-server --help
+```
+
+或用 MCP Inspector 测试（stdio 模式）：
+
+```bash
+npx @modelcontextprotocol/inspector python -m dolphinscheduler_mcp
+```

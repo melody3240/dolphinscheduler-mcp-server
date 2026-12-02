@@ -50,7 +50,7 @@ pip install -e .
 
 验证：
 ```bash
-ds-mcp --help
+dolphinscheduler-mcp-server --help
 ```
 
 ## 配置
@@ -67,7 +67,7 @@ ds-mcp --help
 也可用命令行参数覆盖：
 
 ```bash
-ds-mcp --api-url http://ds:12345/dolphinscheduler --api-key <token>
+dolphinscheduler-mcp-server --api-url http://ds:12345/dolphinscheduler --api-key <token>
 ```
 
 ## 运行
@@ -75,7 +75,7 @@ ds-mcp --api-url http://ds:12345/dolphinscheduler --api-key <token>
 ### stdio（默认，用于 Cursor / Claude Desktop）
 
 ```bash
-ds-mcp
+dolphinscheduler-mcp-server
 ```
 
 Cursor 的 `mcp.json` 配置示例：
@@ -100,7 +100,7 @@ stdio 模式下日志走 stderr，stdout 是 MCP 协议通道，不要改成 HTT
 ### HTTP（远程客户端）
 
 ```bash
-ds-mcp --transport http --host 0.0.0.0 --port 8089
+dolphinscheduler-mcp-server --transport http --host 0.0.0.0 --port 8089
 ```
 
 访问地址：`http://localhost:8089/mcp`
