@@ -135,7 +135,7 @@ class GetWorkerGroupsWorkerAddressList(FastMCPTool):
 class GetWorkerGroupsAll(FastMCPTool):
     """Tool to 查询worker group分组"""
 
-    name = "get_worker_groups_all"
+    name = "get_all_worker_groups"
     description = "查询worker group分组"
     is_async = True
 

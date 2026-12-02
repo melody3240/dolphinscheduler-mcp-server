@@ -18,7 +18,7 @@ logger.info("Loading process_task_relation tools module")
 class CreateProcessTaskRelation(FastMCPTool):
     """创建工作流任务关系"""
 
-    name = "create-process-task-relation"
+    name = "create_process_task_relation"
     description = "创建工作流任务关系"
     is_async = True
     schema = {
@@ -202,7 +202,7 @@ class QueryUpstreamRelation(FastMCPTool):
 class DeleteUpstreamRelation(FastMCPTool):
     """删除上游工作流任务关系"""
 
-    name = "delete-upstream-relation"
+    name = "delete_upstream_relation"
     description = "删除上游工作流任务关系"
     is_async = True
     schema = {
@@ -368,7 +368,7 @@ class QueryDownstreamRelation(FastMCPTool):
 class DeleteDownstreamRelation(FastMCPTool):
     """删除下游工作流任务关系"""
 
-    name = "delete-downstream-relation"
+    name = "delete_downstream_relation"
     description = "删除下游工作流任务关系"
     is_async = True
     schema = {
@@ -460,7 +460,7 @@ class DeleteDownstreamRelation(FastMCPTool):
 class DeleteTaskProcessRelation(FastMCPTool):
     """删除工作流任务关系"""
 
-    name = "delete-task-process-relation"
+    name = "delete_task_process_relation"
     description = "删除工作流任务关系"
     is_async = True
     schema = {
@@ -554,7 +554,7 @@ class DeleteTaskProcessRelation(FastMCPTool):
 class DeleteEdge(FastMCPTool):
     """删除工作流任务连接线"""
 
-    name = "delete-edge"
+    name = "delete_edge"
     description = "删除工作流任务连接线"
     is_async = True
     schema = {
