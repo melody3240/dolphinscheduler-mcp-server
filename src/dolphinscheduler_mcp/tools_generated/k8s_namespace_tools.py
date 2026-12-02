@@ -214,7 +214,7 @@ class GetK8sNamespaceUnauthNamespace(FastMCPTool):
 class GetK8sNamespaceAvailableNamespaceList(FastMCPTool):
     """Tool to 获取可用命名空间列表"""
 
-    name = "get_k8s_namespace_available_namespace_list"
+    name = "get_available_k8s_namespaces"
     description = "获取可用命名空间列表"
     is_async = True
 

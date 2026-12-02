@@ -128,7 +128,7 @@ class CreateProcessTaskRelation(FastMCPTool):
 class QueryUpstreamRelation(FastMCPTool):
     """查询上游工作流任务关系"""
 
-    name = "query-upstream-relation"
+    name = "query_upstream_relation"
     description = "查询上游工作流任务关系"
     is_async = True
     schema = {
@@ -294,7 +294,7 @@ class DeleteUpstreamRelation(FastMCPTool):
 class QueryDownstreamRelation(FastMCPTool):
     """查询下游工作流任务关系"""
 
-    name = "query-downstream-relation"
+    name = "query_downstream_relation"
     description = "查询下游工作流任务关系"
     is_async = True
     schema = {

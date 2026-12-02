@@ -1,7 +1,7 @@
 # __init__.py
 """Tools package for DolphinScheduler MCP."""
 
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
 # Import registration functions for each tool module
 from .azure_data_factory_tools import register_azure_data_factory_tools
@@ -20,6 +20,11 @@ from .project_preference_tools import register_project_preference_tools
 from .environment_check_tools import register_environment_check_tools
 from .environment_update_tools import register_environment_update_tools
 from .process_task_relation_tools import register_process_task_relation_tools
+from .analysis_tools import register_analysis_tools
+from .analysis_tools_extra import register_analysis_tools_extra
+from .execution_tools import register_execution_tools
+from .dag_tools import register_dag_tools
+from .ops_tools import register_ops_tools
 
 # The all_tools list is no longer used since we now rely on registration functions
 all_tools = []
@@ -78,6 +83,13 @@ def register_all_tools(mcp: FastMCP) -> None:
 
     # Register Process-Task Relation Tools
     register_process_task_relation_tools(mcp)
+
+    # Register Project Analysis Query Tools
+    register_analysis_tools(mcp)
+    register_analysis_tools_extra(mcp)
+    register_execution_tools(mcp)
+    register_dag_tools(mcp)
+    register_ops_tools(mcp)
 
 
 __all__ = ["all_tools", "register_all_tools"]

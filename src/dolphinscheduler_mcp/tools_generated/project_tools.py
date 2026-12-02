@@ -122,7 +122,7 @@ class DeleteProjects(FastMCPTool):
 class GetProjects36(FastMCPTool):
     """Tool to 分页查询项目列表"""
 
-    name = "get_projects36"
+    name = "get_project_list_paging"
     description = "分页查询项目列表"
     is_async = True
     schema = {
@@ -337,7 +337,7 @@ class GetProjectsProjectWithAuthorizedLevelListPaging(FastMCPTool):
 class ListProjectsList(FastMCPTool):
     """Tool to 查询所有项目"""
 
-    name = "list_projects_list"
+    name = "list_all_projects"
     description = "查询所有项目"
     is_async = True
 

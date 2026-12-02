@@ -102,7 +102,7 @@ class UpdateProjectsProjectParameter(FastMCPTool):
 class GetProjectsProjectParameter2(FastMCPTool):
     """Tool to 分页查询项目参数"""
 
-    name = "get_projects_project_parameter2"
+    name = "get_project_parameter_by_code"
     description = "分页查询项目参数"
     is_async = True
     schema = {

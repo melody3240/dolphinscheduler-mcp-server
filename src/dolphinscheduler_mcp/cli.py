@@ -1,8 +1,8 @@
 """Command-line interface for DolphinScheduler MCP."""
 
 import argparse
-import sys
 import os
+import sys
 
 from .server import run_server
 
@@ -23,6 +23,13 @@ def main() -> int:
         type=int,
         default=int(os.environ.get("DOLPHINSCHEDULER_MCP_PORT", "8089")),
         help="Port to bind the server (default: 8089 or DOLPHINSCHEDULER_MCP_PORT env var)",
+    )
+    parser.add_argument(
+        "--transport",
+        type=str,
+        choices=["stdio", "http", "sse", "streamable-http"],
+        default=os.environ.get("DOLPHINSCHEDULER_MCP_TRANSPORT", "stdio"),
+        help="MCP transport (default: stdio or DOLPHINSCHEDULER_MCP_TRANSPORT env var)",
     )
     parser.add_argument(
         "--api-url",
@@ -46,35 +53,28 @@ def main() -> int:
 
     args = parser.parse_args()
 
-    # Set environment variables if provided through command-line args
     if args.api_url:
         os.environ["DOLPHINSCHEDULER_API_URL"] = args.api_url
     if args.api_key:
         os.environ["DOLPHINSCHEDULER_API_KEY"] = args.api_key
-    
-    # Check if API URL and key are set
+
     if "DOLPHINSCHEDULER_API_URL" not in os.environ:
-        print("Warning: DOLPHINSCHEDULER_API_URL environment variable is not set.")
-        print("Using default: http://localhost:12345/dolphinscheduler")
-    
+        print("Warning: DOLPHINSCHEDULER_API_URL environment variable is not set.", file=sys.stderr)
     if "DOLPHINSCHEDULER_API_KEY" not in os.environ:
-        print("Warning: DOLPHINSCHEDULER_API_KEY environment variable is not set.")
-        print("Authentication to the DolphinScheduler API may fail.")
-    
-    # Set logging level
+        print("Warning: DOLPHINSCHEDULER_API_KEY environment variable is not set.", file=sys.stderr)
+
     os.environ["DOLPHINSCHEDULER_MCP_LOG_LEVEL"] = args.log_level
 
-    # Run the server
     try:
-        run_server(host=args.host, port=args.port)
+        run_server(host=args.host, port=args.port, transport=args.transport)
         return 0
     except KeyboardInterrupt:
-        print("\nServer stopped by user")
+        print("\nServer stopped by user", file=sys.stderr)
         return 0
     except Exception as e:
-        print(f"Error running server: {e}")
+        print(f"Error running server: {e}", file=sys.stderr)
         return 1
 
 
 if __name__ == "__main__":
-    sys.exit(main()) 
+    sys.exit(main())

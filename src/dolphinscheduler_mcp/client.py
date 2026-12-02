@@ -74,6 +74,9 @@ class DolphinSchedulerClient:
         if self.config.has_api_key():
             headers["Token"] = self.config.api_key
         
+        if params is not None:
+            params = {k: v for k, v in params.items() if v is not None}
+
         # Make the request
         async with session.request(method, url, params=params, json=json_data, headers=headers) as response:
             # Raise an exception for 4XX/5XX responses
@@ -126,6 +129,8 @@ class DolphinSchedulerClient:
             # Add other parameters to form data
             if params:
                 for key, value in params.items():
+                    if value is None:
+                        continue
                     if isinstance(value, (dict, list)):
                         form.add_field(key, json.dumps(value))
                     else:
@@ -180,6 +185,9 @@ class DolphinSchedulerClient:
         await self._ensure_session()
         
         url = f"{self.config.api_url.rstrip('/')}/{endpoint.lstrip('/')}"
+        
+        if params is not None:
+            params = {k: v for k, v in params.items() if v is not None}
         
         if not headers:
             headers = {}

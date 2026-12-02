@@ -68,7 +68,7 @@ class GetUiPlugins(FastMCPTool):
 class GetUiPluginsQueryByType(FastMCPTool):
     """Tool to 通过类型查询ui插件"""
 
-    name = "get_ui_plugins_query_by_type"
+    name = "get_ui_plugins_by_type"
     description = "通过类型查询UI插件"
     is_async = True
     schema = {

@@ -10,7 +10,7 @@ from ..client import DolphinSchedulerClient
 class ListDynamicTasktypes(FastMCPTool):
     """Tool to list_dynamic_task_types"""
 
-    name = "list_dynamic_tasktypes"
+    name = "list_dynamic_task_types"
     description = "LIST_DYNAMIC_TASK_TYPES"
     is_async = True
     schema = {
@@ -41,7 +41,7 @@ class ListDynamicTasktypes(FastMCPTool):
 class ListDynamicTaskcategories(FastMCPTool):
     """Tool to list_task_type_categories"""
 
-    name = "list_dynamic_taskcategories"
+    name = "list_dynamic_task_categories"
     description = "LIST_TASK_TYPE_CATEGORIES"
     is_async = True
 

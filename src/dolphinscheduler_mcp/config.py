@@ -1,9 +1,22 @@
 """Configuration for DolphinScheduler MCP."""
 
 import os
+import sys
 import json
+import logging
 from pathlib import Path
 from typing import Optional, Dict, Any
+
+logger = logging.getLogger(__name__)
+
+def _cursor_settings_path() -> Path:
+    if sys.platform == "win32":
+        base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    return base / "Cursor" / "User" / "globalStorage" / "rooveterinaryinc.roo-cline" / "mcp_settings.json"
 
 def read_mcp_settings() -> Dict[str, Any]:
     """Read MCP settings from the Cursor MCP settings file.
@@ -11,8 +24,7 @@ def read_mcp_settings() -> Dict[str, Any]:
     Returns:
         A dictionary containing the MCP settings
     """
-    # Default location for the Cursor MCP settings file
-    settings_path = os.path.expanduser("~/Library/Application Support/Cursor/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json")
+    settings_path = _cursor_settings_path()
     
     if os.path.exists(settings_path):
         try:
@@ -20,7 +32,7 @@ def read_mcp_settings() -> Dict[str, Any]:
                 settings = json.load(f)
                 return settings
         except Exception as e:
-            print(f"Error reading MCP settings file: {e}")
+            logger.warning("Error reading MCP settings file: %s", e)
     
     return {}
 
@@ -33,15 +45,11 @@ def get_env_from_mcp_settings() -> Dict[str, str]:
     settings = read_mcp_settings()
     env_vars = {}
     
-    print("Reading MCP settings:", settings.keys() if settings else "No settings found")
-    
     # Look for the dolphinscheduler server config
     if 'mcpServers' in settings and 'dolphinscheduler' in settings['mcpServers']:
         server_config = settings['mcpServers']['dolphinscheduler']
-        print("Found dolphinscheduler server config:", server_config.keys())
         if 'env' in server_config:
             env_vars = server_config['env']
-            print("Found environment variables in MCP settings:", env_vars)
     
     return env_vars
 
@@ -70,7 +78,7 @@ class Config:
             # Get API key from MCP settings, env var, or use default
             cls._instance._api_key = mcp_env.get(
                 "DOLPHINSCHEDULER_API_KEY",
-                os.environ.get("DOLPHINSCHEDULER_API_KEY", "")
+                os.environ.get("DOLPHINSCHEDULER_API_KEY")
             )
             
             # Set the environment variables for other parts of the app
@@ -102,7 +110,7 @@ class Config:
         os.environ["DOLPHINSCHEDULER_API_URL"] = value
     
     @property
-    def api_key(self) -> str:
+    def api_key(self) -> Optional[str]:
         """Get the API key.
         
         Returns:
@@ -111,7 +119,7 @@ class Config:
         return self._api_key
     
     @api_key.setter
-    def api_key(self, value: str) -> None:
+    def api_key(self, value: Optional[str]) -> None:
         """Set the API key.
         
         Args:
