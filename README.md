@@ -143,7 +143,7 @@ docker compose up --build -d
 | 系统管理 | 租户、用户、K8s 命名空间、任务组、队列管理 |
 | 其他 | 血缘、审计、资源上传下载、数据质量规则等全部 OpenAPI 写接口 |
 
-命名说明：写工具分两批，早期工具沿用原名（`create_*` / `delete_*` / `update_*`），从 OpenAPI 批量生成的工具统一带 `write_` 前缀。
+命名说明：全部工具统一使用 snake_case，无连字符或数字编号。写工具分两批，早期工具用 `create_*` / `delete_*` / `update_*` 等动词前缀，从 OpenAPI 批量生成的工具统一带 `write_` 前缀。
 
 ## 开发
 
