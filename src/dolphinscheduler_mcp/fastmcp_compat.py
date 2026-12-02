@@ -2,7 +2,6 @@
 
 import inspect
 import logging
-import re
 from typing import Annotated, Any, Dict, Type, TypeVar
 
 from pydantic import Field
@@ -46,8 +45,6 @@ class FastMCPTool:
         self._register()
 
     def _register(self) -> None:
-        if self.name.startswith(("create", "delete", "update")):
-            return
         if self.name in _DUPLICATE_TOOLS:
             return
         if not hasattr(self, "_run"):
@@ -61,10 +58,6 @@ class FastMCPTool:
         param_order = list(properties.keys())
 
         run_method = getattr(self, "_run")
-        source = inspect.getsource(run_method)
-        match = re.search(r'client\.request\(\s*["\'](\w+)["\']', source)
-        if match and match.group(1).upper() != "GET":
-            return
 
         run_params = [
             p.name
