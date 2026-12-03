@@ -4,7 +4,7 @@
 
 把 DolphinScheduler REST API 封装成 MCP Tools，让 AI Agent 能对工作流、任务、执行记录做分析，也能执行启停、创建、修改等运维操作。
 
-仓库地址：https://github.com/melody3240/dolphinscheduler-mcp
+仓库地址：https://github.com/melody3240/dolphinscheduler-mcp-server
 
 ## 特性
 
@@ -25,13 +25,13 @@
 ### 方式一：从 GitHub 直接安装
 
 ```bash
-pip install git+https://github.com/melody3240/dolphinscheduler-mcp.git
+pip install git+https://github.com/melody3240/dolphinscheduler-mcp-server.git
 ```
 
 ### 方式二：克隆后本地安装
 
 ```bash
-git clone https://github.com/melody3240/dolphinscheduler-mcp.git
+git clone https://github.com/melody3240/dolphinscheduler-mcp-server.git
 cd dolphinscheduler-mcp
 python -m venv .venv
 ```
