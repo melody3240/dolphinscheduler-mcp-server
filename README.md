@@ -16,7 +16,7 @@
 ## 环境要求
 
 - Python >= 3.11
-- Apache DolphinScheduler（API 规范对应 3.3.0）
+- Apache DolphinScheduler 3.x（工具基于 3.3.0 的 OpenAPI 规范生成，适用于接口兼容的 3.x 版本）
 
 ## 安装
 
