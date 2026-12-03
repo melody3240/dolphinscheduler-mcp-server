@@ -1,7 +1,7 @@
 version: '3'
 
 services:
-  dolphinscheduler-mcp:
+  dolphinscheduler-mcp-server:
     build:
       context: .
       dockerfile: Dockerfile

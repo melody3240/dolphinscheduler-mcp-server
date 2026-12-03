@@ -20,7 +20,7 @@ pip install git+https://github.com/melody3240/dolphinscheduler-mcp-server.git
 
 ```bash
 git clone https://github.com/melody3240/dolphinscheduler-mcp-server.git
-cd dolphinscheduler-mcp
+cd dolphinscheduler-mcp-server
 python -m venv .venv
 ```
 

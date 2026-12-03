@@ -32,7 +32,7 @@ pip install git+https://github.com/melody3240/dolphinscheduler-mcp-server.git
 
 ```bash
 git clone https://github.com/melody3240/dolphinscheduler-mcp-server.git
-cd dolphinscheduler-mcp
+cd dolphinscheduler-mcp-server
 python -m venv .venv
 ```
 
@@ -84,7 +84,7 @@ Cursor 的 `mcp.json` 配置示例：
 {
   "mcpServers": {
     "dolphinscheduler": {
-      "command": "d:/workSpace/code/dolphinscheduler-mcp/.venv/Scripts/python.exe",
+      "command": "d:/workSpace/code/dolphinscheduler-mcp-server/.venv/Scripts/python.exe",
       "args": ["-m", "dolphinscheduler_mcp"],
       "env": {
         "DOLPHINSCHEDULER_API_URL": "http://ds:12345/dolphinscheduler",

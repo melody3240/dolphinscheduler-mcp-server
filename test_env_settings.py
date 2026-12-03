@@ -116,10 +116,10 @@ def main():
     print(json.dumps(mcp_config, indent=2, ensure_ascii=False))
     
     # 保存推荐配置
-    with open("dolphinscheduler-mcp-config.json", "w") as f:
+    with open("dolphinscheduler-mcp-server-config.json", "w") as f:
         json.dump(mcp_config, f, indent=2, ensure_ascii=False)
     
-    print(f"\n已将推荐配置保存至: {Path.cwd() / 'dolphinscheduler-mcp-config.json'}")
+    print(f"\n已将推荐配置保存至: {Path.cwd() / 'dolphinscheduler-mcp-server-config.json'}")
     print("您可以将此配置内容添加到 MCP 设置文件中")
 
 if __name__ == "__main__":
