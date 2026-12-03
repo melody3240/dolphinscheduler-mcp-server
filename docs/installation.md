@@ -13,13 +13,13 @@
 ### 方式一：从 GitHub 直接安装
 
 ```bash
-pip install git+https://github.com/melody3240/dolphinscheduler-mcp.git
+pip install git+https://github.com/melody3240/dolphinscheduler-mcp-server.git
 ```
 
 ### 方式二：克隆后本地安装
 
 ```bash
-git clone https://github.com/melody3240/dolphinscheduler-mcp.git
+git clone https://github.com/melody3240/dolphinscheduler-mcp-server.git
 cd dolphinscheduler-mcp
 python -m venv .venv
 ```

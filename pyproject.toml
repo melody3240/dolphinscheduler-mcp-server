@@ -29,9 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/melody3240/dolphinscheduler-mcp"
-Repository = "https://github.com/melody3240/dolphinscheduler-mcp"
-Issues = "https://github.com/melody3240/dolphinscheduler-mcp/issues"
+Homepage = "https://github.com/melody3240/dolphinscheduler-mcp-server"
+Repository = "https://github.com/melody3240/dolphinscheduler-mcp-server"
+Issues = "https://github.com/melody3240/dolphinscheduler-mcp-server/issues"
 
 [project.scripts]
 dolphinscheduler-mcp-server = "dolphinscheduler_mcp.cli:main"
