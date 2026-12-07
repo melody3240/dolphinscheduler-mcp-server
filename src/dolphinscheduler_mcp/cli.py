@@ -4,11 +4,14 @@ import argparse
 import os
 import sys
 
-from .server import run_server
+from dotenv import load_dotenv
+
+from .server import configure_logging, run_server
 
 
 def main() -> int:
     """Parse command-line arguments and run the server."""
+    load_dotenv()
     parser = argparse.ArgumentParser(
         description="DolphinScheduler Model Context Protocol (MCP) Server"
     )
@@ -64,6 +67,7 @@ def main() -> int:
         print("Warning: DOLPHINSCHEDULER_API_KEY environment variable is not set.", file=sys.stderr)
 
     os.environ["DOLPHINSCHEDULER_MCP_LOG_LEVEL"] = args.log_level
+    configure_logging(args.log_level)
 
     try:
         run_server(host=args.host, port=args.port, transport=args.transport)

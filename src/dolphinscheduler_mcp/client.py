@@ -10,6 +10,11 @@ from aiohttp import FormData
 
 from .config import Config
 
+DEFAULT_TIMEOUT_SECONDS = 30
+
+# 进程级共享 session，避免每次工具调用都新建 TCP 连接
+_shared_session: Optional[aiohttp.ClientSession] = None
+
 
 class DolphinSchedulerClient:
     """Client for interacting with DolphinScheduler REST API."""
@@ -31,20 +36,30 @@ class DolphinSchedulerClient:
         self.logger = logging.getLogger("dolphinscheduler_mcp.client")
 
     async def _ensure_session(self) -> aiohttp.ClientSession:
-        """Ensure that a session exists.
-        
+        """Ensure a shared session exists, with a request timeout.
+
         Returns:
             An aiohttp ClientSession.
         """
-        if self.session is None:
-            self.session = aiohttp.ClientSession()
-        return self.session
+        global _shared_session
+        if _shared_session is None or _shared_session.closed:
+            _shared_session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=DEFAULT_TIMEOUT_SECONDS)
+            )
+        self.session = _shared_session
+        return _shared_session
 
     async def close(self) -> None:
-        """Close the session."""
-        if self.session:
-            await self.session.close()
-            self.session = None
+        """Detach from the shared session; it is reused by later calls."""
+        self.session = None
+
+    @staticmethod
+    async def close_shared_session() -> None:
+        """Close the process-wide shared session (e.g. on server shutdown)."""
+        global _shared_session
+        if _shared_session is not None and not _shared_session.closed:
+            await _shared_session.close()
+        _shared_session = None
 
     async def request(
         self,
@@ -144,23 +159,11 @@ class DolphinSchedulerClient:
                 headers=headers,
                 data=form
             ) as response:
-                result = await response.json()
-                
-                if response.status >= 400:
-                    self.logger.error(f"API error: {response.status} - {result}")
-                    return {
-                        "success": False,
-                        "error": f"API error: {response.status}",
-                        "data": result
-                    }
-                
-                return result
+                response.raise_for_status()
+                return await response.json()
         except Exception as e:
             self.logger.exception(f"Error in API request to {url}: {str(e)}")
-            return {
-                "success": False,
-                "error": f"Request error: {str(e)}"
-            }
+            raise
 
     async def request_raw(
         self,

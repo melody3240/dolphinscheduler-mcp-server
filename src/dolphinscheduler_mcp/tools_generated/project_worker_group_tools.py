@@ -1,5 +1,6 @@
 """Tools for project worker group operations in DolphinScheduler."""
 
+import json
 from typing import Dict, List, Optional
 
 from ..fastmcp_compat import FastMCPTool
@@ -56,11 +57,12 @@ class CreateProjectsWorkerGroup(FastMCPTool):
                 },
                 "worker_groups": {
                         "type": "string",
-                        "description": "Worker\u5de5\u4f5c\u7ec4\u5217\u8868"
+                        "description": "Worker\u5de5\u4f5c\u7ec4\u540d\u79f0\u5217\u8868\u7684 JSON \u5b57\u7b26\u4e32\uff0c\u4f8b\u5982 [\"default\"]"
                 }
         },
         "required": [
-                "project_code"
+                "project_code",
+                "worker_groups"
         ]
 }
 
@@ -68,9 +70,11 @@ class CreateProjectsWorkerGroup(FastMCPTool):
         """Execute the POST operation on /projects/{projectCode}/worker-group."""
         client = DolphinSchedulerClient()
         try:
+            body_data = json.loads(worker_groups) if worker_groups else None
             response = await client.request(
                 "POST", 
-                f"/projects/{project_code}/worker-group"
+                f"/projects/{project_code}/worker-group",
+                json_data=body_data,
             )
             return {"success": True, "data": response}
         finally:

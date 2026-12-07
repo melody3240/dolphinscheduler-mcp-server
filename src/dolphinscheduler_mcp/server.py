@@ -9,22 +9,32 @@ from fastmcp import FastMCP
 from .tools_loader import register_all_generated_tools as register_all_tools
 from .config import Config
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler(sys.stderr)],
-)
-
 logger = logging.getLogger(__name__)
+
+
+def configure_logging(level: str = "INFO") -> None:
+    """配置日志，仅由入口点调用，不在模块导入时执行。"""
+    logging.basicConfig(
+        level=getattr(logging, level.upper(), logging.INFO),
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        handlers=[logging.StreamHandler(sys.stderr)],
+        force=True,
+    )
 
 mcp = FastMCP(
     name="DolphinScheduler MCP",
     instructions="MCP interface for DolphinScheduler API",
 )
 
+_tools_registered = False
+
 
 def register_tools() -> None:
     """Register all tools with the MCP server."""
+    global _tools_registered
+    if _tools_registered:
+        return
+
     api_url = os.environ.get("DOLPHINSCHEDULER_API_URL")
     api_key = os.environ.get("DOLPHINSCHEDULER_API_KEY")
 
@@ -40,18 +50,20 @@ def register_tools() -> None:
     try:
         logger.info("Registering tools...")
         count = register_all_tools(mcp)
-        logger.info(f"Registered {count} tool modules successfully")
+        logger.info(f"Registered {count} tools successfully")
+        _tools_registered = True
     except Exception as e:
         logger.error(f"Error registering tools: {e}", exc_info=True)
-
-
-register_tools()
+        raise RuntimeError("Failed to register MCP tools") from e
 
 
 def run_server(
     host: str = "0.0.0.0", port: int = 8089, transport: str | None = None
 ) -> None:
     """Run the DolphinScheduler MCP server."""
+    # 必须在 CLI 写入环境变量之后再注册工具、实例化 Config，
+    # 否则 --api-url / --api-key 会被导入时创建的单例吞掉。
+    register_tools()
     if transport is None:
         transport = os.environ.get("DOLPHINSCHEDULER_MCP_TRANSPORT", "stdio")
 

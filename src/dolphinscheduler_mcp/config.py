@@ -126,8 +126,10 @@ class Config:
             value: The API key.
         """
         self._api_key = value
-        # We could also update the environment variable here
-        os.environ["DOLPHINSCHEDULER_API_KEY"] = value
+        if value is None:
+            os.environ.pop("DOLPHINSCHEDULER_API_KEY", None)
+        else:
+            os.environ["DOLPHINSCHEDULER_API_KEY"] = value
     
     def has_api_key(self) -> bool:
         """Check if an API key is set.

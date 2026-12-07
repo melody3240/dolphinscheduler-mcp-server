@@ -4,7 +4,9 @@ import os
 import sys
 from typing import List
 
-from .server import run_server
+from dotenv import load_dotenv
+
+from .server import configure_logging, run_server
 
 
 def main(args: List[str] = None) -> int:
@@ -12,6 +14,7 @@ def main(args: List[str] = None) -> int:
     if args is None:
         args = sys.argv[1:]
 
+    load_dotenv()
     host = "0.0.0.0"
     port = 8089
 
@@ -35,6 +38,8 @@ def main(args: List[str] = None) -> int:
         except ValueError:
             print(f"Invalid port number: {args[1]}", file=sys.stderr)
             return 1
+
+    configure_logging(os.environ.get("DOLPHINSCHEDULER_MCP_LOG_LEVEL", "INFO"))
 
     if "DOLPHINSCHEDULER_API_URL" not in os.environ:
         print("Warning: DOLPHINSCHEDULER_API_URL environment variable is not set.", file=sys.stderr)

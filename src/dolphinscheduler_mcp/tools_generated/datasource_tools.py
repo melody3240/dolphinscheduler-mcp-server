@@ -71,7 +71,8 @@ class UpdateDatasources(FastMCPTool):
         try:
             response = await client.request(
                 "PUT", 
-                f"/datasources/{id}"
+                f"/datasources/{id}",
+                json_data=data_source_param,
             )
             return {"success": True, "data": response}
         finally:
@@ -165,14 +166,27 @@ class CreateDatasources(FastMCPTool):
     name = "create_datasources"
     description = "创建数据源"
     is_async = True
+    schema = {
+        "type": "object",
+        "properties": {
+                "data_source_param": {
+                        "type": "object",
+                        "description": "\u6570\u636e\u6e90\u53c2\u6570"
+                }
+        },
+        "required": [
+                "data_source_param"
+        ]
+}
 
-    async def _run(self) -> Dict:
+    async def _run(self, data_source_param) -> Dict:
         """Execute the POST operation on /datasources."""
         client = DolphinSchedulerClient()
         try:
             response = await client.request(
                 "POST", 
-                f"/datasources"
+                f"/datasources",
+                json_data=data_source_param,
             )
             return {"success": True, "data": response}
         finally:
@@ -185,14 +199,27 @@ class CreateDatasourcesConnect(FastMCPTool):
     name = "create_datasources_connect"
     description = "连接数据源"
     is_async = True
+    schema = {
+        "type": "object",
+        "properties": {
+                "data_source_param": {
+                        "type": "object",
+                        "description": "\u6570\u636e\u6e90\u53c2\u6570"
+                }
+        },
+        "required": [
+                "data_source_param"
+        ]
+}
 
-    async def _run(self) -> Dict:
+    async def _run(self, data_source_param) -> Dict:
         """Execute the POST operation on /datasources/connect."""
         client = DolphinSchedulerClient()
         try:
             response = await client.request(
                 "POST", 
-                f"/datasources/connect"
+                f"/datasources/connect",
+                json_data=data_source_param,
             )
             return {"success": True, "data": response}
         finally:

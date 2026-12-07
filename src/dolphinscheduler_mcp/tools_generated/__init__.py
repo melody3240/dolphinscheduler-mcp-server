@@ -1,7 +1,31 @@
 # __init__.py
 """Tools package for DolphinScheduler MCP."""
 
+import logging
+
 from fastmcp import FastMCP
+
+from ..fastmcp_compat import (
+    get_declared_names,
+    get_registered_names,
+    set_skipped_tools,
+)
+
+logger = logging.getLogger(__name__)
+
+# 这些工具与 analysis_tools / analysis_tools_extra 中的 query_* 工具指向同一接口、
+# 参数语义相同，仅命名不同。统一保留 query_* 版本，避免工具列表出现重复能力。
+# 若工具改名导致名单过期，register_all_tools 会给出警告，不会静默丢工具。
+SKIP_TOOLS = {
+    "get_project_list_paging",  # -> query_project_list_paging
+    "get_projects_unauth_project",  # -> query_unauthorized_project
+    "get_projects_project_with_authorized_level_list_paging",  # -> query_project_with_authorized_level_list_paging
+    "get_projects_list_dependent",  # -> query_all_project_list_for_dependent
+    "get_projects_authed_project",  # -> query_authorized_project
+    "get_audit_operation_type_list",  # -> query_audit_operation_type_list
+    "get_audit_model_type_list",  # -> query_audit_model_type_list
+    "get_audit_log_list",  # -> query_audit_log_list_paging
+}
 
 # Import registration functions for each tool module
 from .azure_data_factory_tools import register_azure_data_factory_tools
@@ -31,12 +55,17 @@ from .write_tools import register_write_tools
 all_tools = []
 
 
-def register_all_tools(mcp: FastMCP) -> None:
+def register_all_tools(mcp: FastMCP) -> int:
     """Register all available tools with the FastMCP instance.
 
     Args:
         mcp: The FastMCP instance to register tools with.
+
+    Returns:
+        Number of tools actually registered.
     """
+    set_skipped_tools(SKIP_TOOLS)
+
     # Register Cloud-related Tools (e.g., Azure Data Factory)
     register_azure_data_factory_tools(mcp)
 
@@ -93,5 +122,13 @@ def register_all_tools(mcp: FastMCP) -> None:
     register_ops_tools(mcp)
     register_write_tools(mcp)
 
+    stale = SKIP_TOOLS - get_declared_names()
+    if stale:
+        logger.warning(
+            "SKIP_TOOLS contains names with no matching tool: %s", sorted(stale)
+        )
 
-__all__ = ["all_tools", "register_all_tools"]
+    return len(get_registered_names())
+
+
+__all__ = ["all_tools", "register_all_tools", "SKIP_TOOLS"]

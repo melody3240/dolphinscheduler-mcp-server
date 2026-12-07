@@ -10,16 +10,28 @@ from fastmcp import FastMCP
 
 T = TypeVar("T", bound="FastMCPTool")
 
-_DUPLICATE_TOOLS = {
-    "get_project_list_paging",
-    "get_projects_unauth_project",
-    "get_projects_project_with_authorized_level_list_paging",
-    "get_projects_list_dependent",
-    "get_projects_authed_project",
-    "get_audit_operation_type_list",
-    "get_audit_model_type_list",
-    "get_audit_log_list",
-}
+logger = logging.getLogger(__name__)
+
+# 由工具层设置的跳过名单与注册状态；适配层不决定具体跳过哪些工具
+_skipped_tools: set[str] = set()
+_declared_names: set[str] = set()
+_registered_names: set[str] = set()
+
+
+def set_skipped_tools(names: set[str]) -> None:
+    """设置本次注册要跳过的工具名（由工具层决定）。"""
+    global _skipped_tools
+    _skipped_tools = set(names)
+
+
+def get_declared_names() -> set[str]:
+    """返回本次注册中声明过的全部工具名。"""
+    return set(_declared_names)
+
+
+def get_registered_names() -> set[str]:
+    """返回本次注册中实际注册的工具名。"""
+    return set(_registered_names)
 
 _TYPE_MAP: Dict[str, Any] = {
     "string": str,
@@ -45,7 +57,9 @@ class FastMCPTool:
         self._register()
 
     def _register(self) -> None:
-        if self.name in _DUPLICATE_TOOLS:
+        _declared_names.add(self.name)
+        if self.name in _skipped_tools:
+            logger.debug("Skipping tool %s (listed in skip set)", self.name)
             return
         if not hasattr(self, "_run"):
             raise NotImplementedError(
@@ -107,6 +121,7 @@ class FastMCPTool:
         tool_fn.__signature__ = inspect.Signature(parameters)
 
         self.mcp.tool(name=self.name, description=self.description)(tool_fn)
+        _registered_names.add(self.name)
 
     @classmethod
     def register(cls: Type[T], mcp: FastMCP) -> T:

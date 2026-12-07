@@ -24,6 +24,8 @@ MANIFEST
 # Environment
 .env
 .venv
+# Local MCP config (may contain credentials)
+dolphinscheduler-mcp-server-config*.json
 env/
 venv/
 ENV/
@@ -39,6 +41,7 @@ logs/
 *.swp
 *.swo
 .trae/
+.openidea/
 
 # OS
 .DS_Store

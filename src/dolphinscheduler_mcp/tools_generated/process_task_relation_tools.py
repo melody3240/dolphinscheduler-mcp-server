@@ -11,8 +11,6 @@ from ..client import DolphinSchedulerClient
 
 # Set up logger
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)
-logger.info("Loading process_task_relation tools module")
 
 
 class CreateProcessTaskRelation(FastMCPTool):

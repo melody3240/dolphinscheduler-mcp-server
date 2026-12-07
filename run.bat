@@ -24,6 +24,6 @@ pip install -e .
 
 :: Run the server
 echo Starting DolphinScheduler MCP Server...
-python -m src.dolphinscheduler_mcp
+python -m dolphinscheduler_mcp %*
 
 ENDLOCAL 

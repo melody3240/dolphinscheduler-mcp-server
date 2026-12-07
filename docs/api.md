@@ -1,282 +1,35 @@
-# DolphinScheduler MCP Server API
+# DolphinScheduler MCP 工具
 
-This document describes the tools available in the DolphinScheduler MCP server and how to use them.
+工具由 DolphinScheduler 3.3.0 的 OpenAPI 规范生成，当前共 **269 个**，全部使用 snake_case 命名。
 
-## Connection Management Tools
+## 查看完整清单
 
-### Get Connection Settings
+启动服务后由 MCP 客户端调用 `tools/list` 获取工具名、参数类型和说明；也可以用 MCP Inspector 查看：
 
-Retrieves the current connection settings for the DolphinScheduler API.
-
-**Tool Name:** `get-connection-settings`
-
-**Arguments:** None
-
-**Example Request:**
-```json
-{
-  "name": "get-connection-settings"
-}
+```bash
+npx @modelcontextprotocol/inspector python -m dolphinscheduler_mcp
 ```
 
-**Example Response:**
-```json
-{
-  "url": "http://localhost:12345/dolphinscheduler",
-  "has_api_key": true
-}
-```
+每个工具的参数（名称、类型、中文描述、是否必填）都写在工具的 inputSchema 里，客户端会自动读取，因此这里不再逐个列举。
 
-### Update Connection Settings
+## 分类概览
 
-Updates the connection settings for the DolphinScheduler API.
+| 类别 | 命名 / 说明 | 示例 |
+|---|---|---|
+| 查询分析 | `get_*` / `query_*` | `get_project_by_code`、`query_audit_log_list_paging` |
+| 写操作 | `create_*` / `update_*` / `delete_*` / `write_*` | `create_projects`、`write_assign_worker_groups` |
+| 环境信息 | Token / Worker 组 / K8s 命名空间等 | `get_access_tokens`、`get_worker_groups` |
 
-**Tool Name:** `update-connection-settings`
+完整的能力清单见 [README 的工具能力章节](../README.md#工具能力)。
 
-**Arguments:**
-- `url` (string, optional): The new DolphinScheduler API URL
-- `api_key` (string, optional): The new API key for authentication
+## 命名约定
 
-**Example Request:**
-```json
-{
-  "name": "update-connection-settings",
-  "arguments": {
-    "url": "http://new-host:12345/dolphinscheduler",
-    "api_key": "new-api-key"
-  }
-}
-```
+- 统一 snake_case，无连字符或数字编号。
+- 早期工具用 `create_*` / `update_*` / `delete_*` 等动词前缀，从 OpenAPI 批量生成的写工具统一带 `write_*` 前缀。
+- 同一 API 端点存在多个等价工具时，在 `src/dolphinscheduler_mcp/tools_generated/__init__.py` 的 `SKIP_TOOLS` 中统一保留一个版本。
 
-**Example Response:**
-```json
-{
-  "success": true,
-  "url": "http://new-host:12345/dolphinscheduler",
-  "has_api_key": true
-}
-```
+## 工具源码
 
-## Project Management Tools
+生成后的工具代码在 `src/dolphinscheduler_mcp/tools_generated/`，按 API 分组，共 22 个模块。
 
-### Get Projects
-
-Retrieves a list of all projects in DolphinScheduler.
-
-**Tool Name:** `get-projects`
-
-**Arguments:** None
-
-**Example Request:**
-```json
-{
-  "name": "get-projects"
-}
-```
-
-### Get Project
-
-Retrieves details of a specific project.
-
-**Tool Name:** `get-project`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project to retrieve
-
-**Example Request:**
-```json
-{
-  "name": "get-project",
-  "arguments": {
-    "project_id": 1
-  }
-}
-```
-
-## Workflow Management Tools
-
-### Get Workflows
-
-Retrieves workflows for a specific project.
-
-**Tool Name:** `get-workflows`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-
-**Example Request:**
-```json
-{
-  "name": "get-workflows",
-  "arguments": {
-    "project_id": 1
-  }
-}
-```
-
-### Get Workflow
-
-Retrieves details of a specific workflow.
-
-**Tool Name:** `get-workflow`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-- `workflow_id` (integer): The ID of the workflow
-
-**Example Request:**
-```json
-{
-  "name": "get-workflow",
-  "arguments": {
-    "project_id": 1,
-    "workflow_id": 1
-  }
-}
-```
-
-## Workflow Instance Management Tools
-
-### Get Workflow Instances
-
-Retrieves workflow instances for a specific project.
-
-**Tool Name:** `get-workflow-instances`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-
-**Example Request:**
-```json
-{
-  "name": "get-workflow-instances",
-  "arguments": {
-    "project_id": 1
-  }
-}
-```
-
-### Get Workflow Instance
-
-Retrieves details of a specific workflow instance.
-
-**Tool Name:** `get-workflow-instance`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-- `instance_id` (integer): The ID of the workflow instance
-
-**Example Request:**
-```json
-{
-  "name": "get-workflow-instance",
-  "arguments": {
-    "project_id": 1,
-    "instance_id": 1
-  }
-}
-```
-
-### Start Workflow
-
-Starts a workflow execution.
-
-**Tool Name:** `start-workflow`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-- `workflow_id` (integer): The ID of the workflow to execute
-- `params` (object, optional): Workflow parameters
-
-**Example Request:**
-```json
-{
-  "name": "start-workflow",
-  "arguments": {
-    "project_id": 1,
-    "workflow_id": 1,
-    "params": {
-      "param1": "value1",
-      "param2": "value2"
-    }
-  }
-}
-```
-
-### Stop Workflow Instance
-
-Stops a running workflow instance.
-
-**Tool Name:** `stop-workflow-instance`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-- `instance_id` (integer): The ID of the workflow instance to stop
-
-**Example Request:**
-```json
-{
-  "name": "stop-workflow-instance",
-  "arguments": {
-    "project_id": 1,
-    "instance_id": 1
-  }
-}
-```
-
-## Task Instance Management Tools
-
-### Get Task Instances
-
-Retrieves task instances for a workflow instance.
-
-**Tool Name:** `get-task-instances`
-
-**Arguments:**
-- `project_id` (integer): The ID of the project
-- `instance_id` (integer): The ID of the workflow instance
-
-**Example Request:**
-```json
-{
-  "name": "get-task-instances",
-  "arguments": {
-    "project_id": 1,
-    "instance_id": 1
-  }
-}
-```
-
-## System Status Tools
-
-### Get System Status
-
-Retrieves overall system status including master and worker nodes.
-
-**Tool Name:** `get-system-status`
-
-**Arguments:** None
-
-**Example Request:**
-```json
-{
-  "name": "get-system-status"
-}
-```
-
-## Resource Management Tools
-
-### Get Resources
-
-Retrieves a list of resources (files and directories).
-
-**Tool Name:** `get-resources`
-
-**Arguments:** None
-
-**Example Request:**
-```json
-{
-  "name": "get-resources"
-}
-``` 
+新增或修改接口时需要同时更新 `ds-restfuleapi-v1.json` 与该目录下的对应模块。目前生成脚本尚未纳入仓库，这一步仍需手工完成。
