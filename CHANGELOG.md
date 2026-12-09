@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dockerfile 打包时包含 `LICENSE`，移除 `docker-compose.yml` 过时的 `version` 字段
 - 清理根目录遗留脚本，环境诊断脚本移至 `scripts/check_env.py`
 
+### Added
+- README 增加可直接交给 AI agent 的安装提示词
+
 ### Changed
 - 精简工具集：移除 134 个重复实现、UI 辅助、低频与系统管理接口，工具数由 269 降至 135；需要时可通过 `SKIP_TOOLS` 恢复
 

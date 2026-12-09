@@ -20,15 +20,31 @@
 
 ## 安装
 
-项目尚未发布到 PyPI，目前支持以下两种安装方式。
+项目尚未发布到 PyPI，目前支持以下三种安装方式。
 
-### 方式一：从 GitHub 直接安装
+### 方式一：让 AI 帮你安装
+
+把下面这段直接发给 Cursor / Claude Code 等 agent，它会自己完成安装和配置：
+
+```text
+请帮我安装并配置 DolphinScheduler MCP Server：
+仓库 https://github.com/melody3240/dolphinscheduler-mcp-server，需要 Python >= 3.11。
+
+1. 克隆仓库，创建 .venv 并执行 pip install -e .
+2. 问我 DolphinScheduler 的 API 地址和 Token，不要猜测，也不要写进会提交到 Git 的文件。
+3. 在 Cursor/Claude Desktop 的 mcpServers 中加入 dolphinscheduler：command 指向 .venv 里的 python 绝对路径，args 为 ["-m", "dolphinscheduler_mcp"]，env 填上面两个值。
+4. 用 dolphinscheduler-mcp-server --help 验证，然后告诉我配置文件路径和需要重启的客户端。
+```
+
+需要 HTTP 模式时，把启动命令换成 `dolphinscheduler-mcp-server --transport http --port 8089`，客户端地址填 `http://127.0.0.1:8089/mcp`。
+
+### 方式二：从 GitHub 直接安装
 
 ```bash
 pip install git+https://github.com/melody3240/dolphinscheduler-mcp-server.git
 ```
 
-### 方式二：克隆后本地安装
+### 方式三：克隆后本地安装
 
 ```bash
 git clone https://github.com/melody3240/dolphinscheduler-mcp-server.git
