@@ -30,13 +30,13 @@
 请帮我安装并配置 DolphinScheduler MCP Server：
 仓库 https://github.com/melody3240/dolphinscheduler-mcp-server，需要 Python >= 3.11。
 
-1. 克隆仓库，创建 .venv 并执行 pip install -e .
+1. 确认 Python >= 3.11，克隆仓库，创建 .venv，并用 .venv 里的 pip 执行 pip install -e .
 2. 问我 DolphinScheduler 的 API 地址和 Token，不要猜测，也不要写进会提交到 Git 的文件。
-3. 在 Cursor/Claude Desktop 的 mcpServers 中加入 dolphinscheduler：command 指向 .venv 里的 python 绝对路径，args 为 ["-m", "dolphinscheduler_mcp"]，env 填上面两个值。
-4. 用 dolphinscheduler-mcp-server --help 验证，然后告诉我配置文件路径和需要重启的客户端。
+3. 在 Cursor/Claude Desktop 的 mcpServers 中加入 dolphinscheduler：command 用 .venv 里 python 的绝对路径（Windows 下 JSON 路径用 / 或 \\），args 为 ["-m", "dolphinscheduler_mcp"]，env 填上面两个值；默认 stdio，客户端启动时会自动拉起服务。找不到配置文件就问我。
+4. 用 .venv 里的 dolphinscheduler-mcp-server --help 验证；重启客户端，确认能看到工具列表，并调用 list_all_projects 验证 API 地址和 Token 可用，失败就把报错贴给我。
 ```
 
-需要 HTTP 模式时，把启动命令换成 `dolphinscheduler-mcp-server --transport http --port 8089`，客户端地址填 `http://127.0.0.1:8089/mcp`。
+需要 HTTP 模式时，把启动命令换成 `dolphinscheduler-mcp-server --transport http --port 8089`，客户端地址填 `http://127.0.0.1:8089/mcp`，并保证这个进程常驻运行。
 
 ### 方式二：从 GitHub 直接安装
 
@@ -89,6 +89,8 @@ dolphinscheduler-mcp-server --api-url http://ds:12345/dolphinscheduler --api-key
 ## 运行
 
 ### stdio（默认，用于 Cursor / Claude Desktop）
+
+配置好 `mcpServers` 后，客户端启动时会自动拉起本进程，不需要手动运行。
 
 ```bash
 dolphinscheduler-mcp-server
