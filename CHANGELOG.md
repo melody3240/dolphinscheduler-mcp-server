@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - 精简工具集：移除 134 个重复实现、UI 辅助、低频与系统管理接口，工具数由 269 降至 135；需要时可通过 `SKIP_TOOLS` 恢复
+- 重写 README：按安装、配置、客户端接入、工具能力、开发与常见问题重组
 
 ## [0.1.0] - 2026-12-07
 
