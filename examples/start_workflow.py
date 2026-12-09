@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example script to execute a DolphinScheduler process definition using the MCP client."""
+"""Example script to start a DolphinScheduler workflow using the MCP client."""
 
 import argparse
 import asyncio
@@ -7,48 +7,66 @@ import json
 import os
 import sys
 
-# For local development, add the parent directory to the Python path
+# For local development, add the repository root to the Python path
 sys.path.append(".")
 
-# Import the MCPClient from simple_client.py
 from examples.simple_client import MCPClient
 
 
 async def main():
-    """Execute a DolphinScheduler process definition using MCP."""
-    parser = argparse.ArgumentParser(description="Execute a DolphinScheduler process definition")
+    """Start a process definition using MCP."""
+    parser = argparse.ArgumentParser(description="Start a DolphinScheduler workflow")
     parser.add_argument("--project-code", type=int, required=True, help="Project code")
-    parser.add_argument("--process-definition-code", type=int, required=True, help="Process definition code")
-    parser.add_argument("--schedule-time", type=str, help="Schedule time (yyyy-MM-dd HH:mm:ss)")
-    parser.add_argument("--execution-type", type=str, default="PARALLEL", 
-                       help="Execution type (PARALLEL/SERIAL_WAIT/SERIAL_DISCARD/SERIAL_PRIORITY)")
+    parser.add_argument(
+        "--process-definition-code", type=int, required=True, help="Process definition code"
+    )
+    parser.add_argument(
+        "--schedule-time",
+        type=str,
+        default="",
+        help="Schedule time (yyyy-MM-dd HH:mm:ss); empty means today",
+    )
+    parser.add_argument(
+        "--failure-strategy",
+        type=str,
+        default="CONTINUE",
+        help="Failure strategy (CONTINUE/END)",
+    )
+    parser.add_argument(
+        "--warning-type",
+        type=str,
+        default="NONE",
+        help="Warning type (NONE/SUCCESS/FAILURE/ALL)",
+    )
+    parser.add_argument(
+        "--priority",
+        type=str,
+        default="MEDIUM",
+        help="Process instance priority (HIGHEST/HIGH/MEDIUM/LOW/LOWEST)",
+    )
     args = parser.parse_args()
 
-    # Set up the MCP server URL
     mcp_url = os.environ.get("MCP_URL", "http://localhost:8089/mcp")
-    
+
     print(f"Connecting to MCP server at {mcp_url}")
-    
+
     async with MCPClient(mcp_url) as client:
-        # Execute process definition
-        print(f"Executing process definition {args.process_definition_code} in project {args.project_code}:")
-        
-        # Prepare parameters
         parameters = {
-            "project_code": args.project_code,
-            "process_definition_code": args.process_definition_code,
-            "execution_type": args.execution_type,
+            "projectCode": str(args.project_code),
+            "processDefinitionCode": args.process_definition_code,
+            "scheduleTime": args.schedule_time,
+            "failureStrategy": args.failure_strategy,
+            "warningType": args.warning_type,
+            "processInstancePriority": args.priority,
         }
-        
-        if args.schedule_time:
-            parameters["schedule_time"] = args.schedule_time
-        
-        # Execute the process definition
-        response = await client.invoke_tool("execute-process-definition", parameters)
-        
-        # Pretty print the result
-        print(json.dumps(response, indent=2))
+
+        print(
+            f"Starting process definition {args.process_definition_code} "
+            f"in project {args.project_code}"
+        )
+        response = await client.invoke_tool("write_start_process_instance", parameters)
+        print(json.dumps(response, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    asyncio.run(main()) 
+    asyncio.run(main())

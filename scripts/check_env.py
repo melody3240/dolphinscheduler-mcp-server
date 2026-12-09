@@ -8,9 +8,12 @@ import sys
 import json
 from pathlib import Path
 
+# 允许直接从仓库根目录运行：python scripts/check_env.py
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 # 尝试导入 Config 类
 try:
-    from src.dolphinscheduler_mcp.config import Config
+    from dolphinscheduler_mcp.config import Config
     HAS_CONFIG = True
 except ImportError:
     HAS_CONFIG = False

@@ -1,6 +1,6 @@
 # DolphinScheduler MCP 工具
 
-工具由 DolphinScheduler 3.3.0 的 OpenAPI 规范生成，当前共 **269 个**，全部使用 snake_case 命名。
+工具由 DolphinScheduler 3.3.0 的 OpenAPI 规范生成，当前共 **135 个**，全部使用 snake_case 命名。重复实现、UI 辅助、低频和系统管理接口默认不注册，名单见 `src/dolphinscheduler_mcp/tools_generated/__init__.py` 的 `SKIP_TOOLS`。
 
 ## 查看完整清单
 
@@ -17,8 +17,8 @@ npx @modelcontextprotocol/inspector python -m dolphinscheduler_mcp
 | 类别 | 命名 / 说明 | 示例 |
 |---|---|---|
 | 查询分析 | `get_*` / `query_*` | `get_project_by_code`、`query_audit_log_list_paging` |
-| 写操作 | `create_*` / `update_*` / `delete_*` / `write_*` | `create_projects`、`write_assign_worker_groups` |
-| 环境信息 | Token / Worker 组 / K8s 命名空间等 | `get_access_tokens`、`get_worker_groups` |
+| 写操作 | `create_*` / `update_*` / `delete_*` / `write_*` | `create_projects`、`write_create_process_definition` |
+| 实例与日志 | 工作流/任务实例、日志、命令 | `query_process_instance_list`、`query_task_log` |
 
 完整的能力清单见 [README 的工具能力章节](../README.md#工具能力)。
 
@@ -26,7 +26,7 @@ npx @modelcontextprotocol/inspector python -m dolphinscheduler_mcp
 
 - 统一 snake_case，无连字符或数字编号。
 - 早期工具用 `create_*` / `update_*` / `delete_*` 等动词前缀，从 OpenAPI 批量生成的写工具统一带 `write_*` 前缀。
-- 同一 API 端点存在多个等价工具时，在 `src/dolphinscheduler_mcp/tools_generated/__init__.py` 的 `SKIP_TOOLS` 中统一保留一个版本。
+- 重复实现、UI 辅助、低频和系统管理接口统一在 `src/dolphinscheduler_mcp/tools_generated/__init__.py` 的 `SKIP_TOOLS` 中关闭，保留核心分析链路。
 
 ## 工具源码
 

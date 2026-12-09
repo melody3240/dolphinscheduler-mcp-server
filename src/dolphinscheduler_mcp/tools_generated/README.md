@@ -60,10 +60,10 @@ Token 值会从环境变量 `DOLPHINSCHEDULER_API_KEY` 获取。
 
 ## 开发新工具的步骤
 
-1. 复制 `template_tool.py` 文件作为起点
+1. 复制 `template_tools.py` 文件作为起点
 2. 根据 OpenAPI 规范定义工具类
 3. 实现 `_run` 方法，处理参数和 API 请求
-4. 在 `__init__.py` 文件中导入和注册新工具
+4. 在 `__init__.py` 文件中导入和注册新工具；如果该工具默认不注册，记得从 `SKIP_TOOLS` 对应集合中移除
 
 ## 常见问题
 

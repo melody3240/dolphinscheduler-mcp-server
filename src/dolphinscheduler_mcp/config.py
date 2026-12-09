@@ -9,6 +9,9 @@ from typing import Optional, Dict, Any
 
 logger = logging.getLogger(__name__)
 
+DEFAULT_API_URL = "http://localhost:12345/dolphinscheduler"
+
+
 def _cursor_settings_path() -> Path:
     if sys.platform == "win32":
         base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
@@ -63,27 +66,22 @@ class Config:
         if cls._instance is None:
             cls._instance = super(Config, cls).__new__(cls)
             
-            # First, try to get env variables from MCP settings
+            # 显式环境变量（含命令行参数写入的值）优先，其次才是 Cursor/Roo 设置文件，
+            # 否则 --api-url / --api-key 会被设置文件里的旧值覆盖。
             mcp_env = get_env_from_mcp_settings()
-            
-            # Get API URL from MCP settings, env var, or use default
-            cls._instance._api_url = mcp_env.get(
-                "DOLPHINSCHEDULER_API_URL", 
-                os.environ.get(
-                    "DOLPHINSCHEDULER_API_URL", 
-                    "http://localhost:12345/dolphinscheduler"
-                )
+
+            cls._instance._api_url = (
+                os.environ.get("DOLPHINSCHEDULER_API_URL")
+                or mcp_env.get("DOLPHINSCHEDULER_API_URL")
+                or DEFAULT_API_URL
             )
-            
-            # Get API key from MCP settings, env var, or use default
-            cls._instance._api_key = mcp_env.get(
-                "DOLPHINSCHEDULER_API_KEY",
+            cls._instance._api_key = (
                 os.environ.get("DOLPHINSCHEDULER_API_KEY")
+                or mcp_env.get("DOLPHINSCHEDULER_API_KEY")
             )
-            
-            # Set the environment variables for other parts of the app
-            if cls._instance._api_url:
-                os.environ["DOLPHINSCHEDULER_API_URL"] = cls._instance._api_url
+
+            # 回写到环境变量，供工具层和日志读取
+            os.environ["DOLPHINSCHEDULER_API_URL"] = cls._instance._api_url
             if cls._instance._api_key:
                 os.environ["DOLPHINSCHEDULER_API_KEY"] = cls._instance._api_key
         

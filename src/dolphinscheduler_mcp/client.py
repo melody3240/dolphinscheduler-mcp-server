@@ -1,9 +1,8 @@
 """DolphinScheduler API Client for MCP tools."""
 
-import os
 import json
 import logging
-from typing import Dict, Any, Optional, Union, List, Tuple, BinaryIO
+from typing import Dict, Any, Optional, Union, Tuple
 
 import aiohttp
 from aiohttp import FormData
@@ -121,7 +120,7 @@ class DolphinSchedulerClient:
         Returns:
             Response JSON
         """
-        await self._ensure_session()
+        session = await self._ensure_session()
         
         url = f"{self.config.api_url.rstrip('/')}/{endpoint.lstrip('/')}"
         
@@ -153,7 +152,7 @@ class DolphinSchedulerClient:
             
             self.logger.debug(f"Sending multipart {method} request to {url}")
             
-            async with self.session.request(
+            async with session.request(
                 method=method,
                 url=url,
                 headers=headers,
@@ -185,7 +184,7 @@ class DolphinSchedulerClient:
         Returns:
             Raw response bytes
         """
-        await self._ensure_session()
+        session = await self._ensure_session()
         
         url = f"{self.config.api_url.rstrip('/')}/{endpoint.lstrip('/')}"
         
@@ -202,7 +201,7 @@ class DolphinSchedulerClient:
         try:
             self.logger.debug(f"Sending {method} request to {url} for raw response")
             
-            async with self.session.request(
+            async with session.request(
                 method=method,
                 url=url,
                 params=params,

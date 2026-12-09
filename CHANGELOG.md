@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 统一各启动脚本的入口与参数传递，限定 pytest 只收集 `tests/`
 - Docker 镜像改为非 root 运行并加入端口连通性健康检查
 - 清理构建产物与过时的 `tools.py.bak`
+- `python -m dolphinscheduler_mcp` 复用 CLI 解析，`--transport` / `--api-url` 等参数不再被当作 host
+- 环境变量与命令行配置优先于 Cursor/Roo 设置文件，避免旧值覆盖
+- 示例脚本改用 `fastmcp.Client`，并同步当前工具名与参数
+- Dockerfile 打包时包含 `LICENSE`，移除 `docker-compose.yml` 过时的 `version` 字段
+- 清理根目录遗留脚本，环境诊断脚本移至 `scripts/check_env.py`
+
+### Changed
+- 精简工具集：移除 134 个重复实现、UI 辅助、低频与系统管理接口，工具数由 269 降至 135；需要时可通过 `SKIP_TOOLS` 恢复
 
 ## [0.1.0] - 2026-12-07
 
